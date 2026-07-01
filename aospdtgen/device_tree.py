@@ -119,6 +119,10 @@ class DeviceTree:
             self._render_template(folder, "setup-makefiles.py")
             chmod(folder / "extract-files.py", S_IRWXU | S_IRGRP | S_IROTH)
             chmod(folder / "setup-makefiles.py", S_IRWXU | S_IRGRP | S_IROTH)
+            self._render_template(folder, "extract-files.sh")
+            self._render_template(folder, "setup-makefiles.sh")
+            chmod(folder / "extract-files.sh", S_IRWXU | S_IRGRP | S_IROTH)
+            chmod(folder / "setup-makefiles.sh", S_IRWXU | S_IRGRP | S_IROTH)
 
             (folder / "proprietary-files.txt").write_text(
                 self.proprietary_files_list.get_formatted_list(self.device_info.build_description),
